@@ -5,9 +5,6 @@
 data/
 scripts/
 
-# Assets folder
-assets/
-
 # Virtual environment
 venv/
 
