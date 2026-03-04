@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Solutions Comparison</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar for File Upload -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>RAG Compare</h2>
+                <p>Google Cloud & Gemini</p>
+            </div>
+
+            <div class="upload-section">
+                <h3>Data Source</h3>
+                <p class="subtitle">Documents are pre-processed and ready.</p>
+                <div class="status-msg" style="color: var(--success)">
+                    ✅ Data indexed via scripts/preprocess.py
+                </div>
+            </div>
+
+            <!-- Configuration / Status Indicators -->
+            <div class="status-indicators">
+                <h3>Service Status</h3>
+                <div class="service-chip" id="status-vertex">Vertex AI Search: <span class="dot red"></span></div>
+                <div class="service-chip" id="status-rag">Vertex AI RAG: <span class="dot red"></span></div>
+                <div class="service-chip" id="status-gemini">Gemini File API: <span class="dot red"></span></div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Query Section -->
+            <div class="query-section">
+                <h1>Compare RAG Solutions</h1>
+                <form id="queryForm" class="query-box">
+                    <input type="text" id="queryInput" placeholder="Ask a question about your documents..." required>
+                    <button type="submit" class="btn primary-btn icon-btn" id="queryBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <span class="loader inline-loader hidden" id="queryLoader"></span>
+                </form>
+
+                <div class="suggested-queries">
+                    <span class="suggestion-label">💡 추천 질문:</span>
+                    <div class="suggestion-list">
+                        <button class="suggestion-btn">bigquery와 databricks의 비용구조에 대해 비교해줘</button>
+                        <button class="suggestion-btn">연말정산 소득공제 항목에 대해 자세히 설명해줘</button>
+                        <button class="suggestion-btn">LG SIGNATURE 홀 부대설비 내역 및 사용료 총합을 알려줘</button>
+                        <button class="suggestion-btn">VX Combo 특장점이 뭐야?</button>
+                        <button class="suggestion-btn">LGE.com 쿠폰혜택 뭐가 있어?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (3 Columns) -->
+            <div class="results-grid hidden" id="resultsGrid">
+
+                <!-- Card 1: Vertex AI Search -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/google_cloud_48dp.png"
+                            alt="Google Cloud" class="service-icon">
+                        <div class="card-title">
+                            <h3>Vertex AI Search</h3>
+                            <span class="time-badge" id="time-vertex">--</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="content placeholder-glow" id="res-vertex">
+                            Waiting for query...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Vertex RAG Engine -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/google_cloud_48dp.png"
+                            alt="Vertex AI" class="service-icon">
+                        <div class="card-title">
+                            <h3>Vertex RAG Engine</h3>
+                            <span class="time-badge" id="time-rag">--</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="content placeholder-glow" id="res-rag">
+                            Waiting for query...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Gemini File Search -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/gemini_48dp.png" alt="Gemini"
+                            class="service-icon">
+                        <div class="card-title">
+                            <h3>Gemini File API</h3>
+                            <span class="time-badge" id="time-gemini">--</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="content placeholder-glow" id="res-gemini">
+                            Waiting for query...
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

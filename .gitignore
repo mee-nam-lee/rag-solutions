@@ -1,0 +1,19 @@
+# Local environment variables
+.env
+
+# Data and Scripts folder
+data/
+scripts/
+
+# Assets folder
+assets/
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS generated files
+.DS_Store
